@@ -44,7 +44,7 @@ children.push(txt('קורס: מבוא לעבודה עם הורים', { alignment
 children.push(txt('', { after: 0 }));
 children.push(txt('', { after: 0 }));
 children.push(txt('נספח ב‏\': תמלילי הראיונות', { alignment: AlignmentType.CENTER, bold: true, size: 36 }));
-children.push(txt('שני ראיונות עומק חצי מובנים עם הורים', { alignment: AlignmentType.CENTER, size: 28 }));
+children.push(txt('שמונה ראיונות עומק חצי מובנים עם הורים', { alignment: AlignmentType.CENTER, size: 28 }));
 children.push(txt('', { after: 0 }));
 children.push(txt('', { after: 0 }));
 children.push(txt('מגישים:', { alignment: AlignmentType.CENTER, bold: true, after: 0 }));
@@ -125,8 +125,10 @@ function emit(file) {
   flushTable();
 }
 
-emit('iv1.txt');
-emit('iv2.txt');
+// every iv*.txt in order, so adding an interview needs no change here
+fs.readdirSync(DIR).filter(f => /^iv\d+\.txt$/.test(f))
+  .sort((x, y) => parseInt(x.slice(2)) - parseInt(y.slice(2)))
+  .forEach(emit);
 
 const doc = new Document({
   styles: {
